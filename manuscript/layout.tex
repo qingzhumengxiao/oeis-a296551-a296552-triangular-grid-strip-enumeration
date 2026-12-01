@@ -1,0 +1,29 @@
+\usepackage[a4paper,left=25mm,right=25mm,top=23mm,bottom=23mm,headsep=9mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,mathtools,tikz,fancyhdr,xstring}
+\usepackage[colorlinks=true,urlcolor=linktone,linkcolor=linktone]{hyperref}
+\definecolor{linktone}{HTML}{215957}
+\definecolor{inktile}{HTML}{284140}
+\definecolor{gridtone}{HTML}{82928C}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily OEIS A296551 / A296552}
+\fancyhead[R]{\small\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{3.5pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\board}[4]{%
+  \begin{tikzpicture}[x=#1,y=-#1,baseline=(current bounding box.center)]
+    \foreach \rowstr [count=\rr from 0] in {#4}{
+      \foreach \cc in {1,...,#2}{
+        \StrChar{\rowstr}{\cc}[\entry]
+        \ifnum\entry=1
+          \fill[inktile] (\cc-1,\rr) rectangle (\cc,\rr+1);
+        \fi
+      }
+    }
+    \foreach \xx in {0,...,#2}{\draw[gridtone,line width=.35pt] (\xx,0)--(\xx,#3);}
+    \foreach \yy in {0,...,#3}{\draw[gridtone,line width=.35pt] (0,\yy)--(#2,\yy);}
+  \end{tikzpicture}}

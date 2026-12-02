@@ -1,0 +1,6 @@
+name = "strip_boards"
+defaultTargets = ["BoardCounts"]
+
+[[lean_lib]]
+name = "BoardCounts"
+roots = ["BoardPaths", "FiveColumnBoards", "SixColumnBoards", "FiveColumnBoardsMinimum", "SixColumnBoardsMinimum"]

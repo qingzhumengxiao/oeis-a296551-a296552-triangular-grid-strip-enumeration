@@ -3,4 +3,4 @@ defaultTargets = ["BoardCounts"]
 
 [[lean_lib]]
 name = "BoardCounts"
-roots = ["BoardPaths", "FiveColumnBoards", "SixColumnBoards", "FiveColumnBoardsMinimum", "SixColumnBoardsMinimum"]
+roots = ["BoardPaths", "FiveColumnBoards", "SixColumnBoards", "FiveColumnBoardsMinimum", "SixColumnBoardsMinimum", "WheelWindows", "FiveColumnWheels", "SixColumnWheels", "NarrowWheels"]

@@ -24,13 +24,15 @@ jobs:
         run: |
           set -euo pipefail
           lake build
-          printf '%s\n' 'import FiveColumnBoardsMinimum' 'import SixColumnBoardsMinimum' > Audit.lean
+          printf '%s\n' 'import FiveColumnBoardsMinimum' 'import SixColumnBoardsMinimum' 'import NarrowWheels' '#print axioms Strip.Wheels.wheels_up_to_six' '#print axioms Strip.Wheels.width_seven_failure' > Audit.lean
           for width in FiveColumnBoards SixColumnBoards; do
             for t in recurrence initial eventual_shift_independence generating_function_coefficients; do
               echo "#print axioms ${width}.${t}" >> Audit.lean
             done
           done
           lake env lean Audit.lean | tee audit.log
+          grep -Fx "'Strip.Wheels.wheels_up_to_six' depends on axioms: [propext, Classical.choice, Quot.sound]" audit.log
+          grep -Fx "'Strip.Wheels.width_seven_failure' depends on axioms: [propext]" audit.log
           for width in FiveColumnBoards SixColumnBoards; do
             for t in recurrence initial eventual_shift_independence generating_function_coefficients; do
               grep -Fx "'${width}.${t}' depends on axioms: [propext, Classical.choice, Quot.sound]" audit.log
